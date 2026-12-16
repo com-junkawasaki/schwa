@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-schwa-v1",
+  "ontologyApiName": "comJunkawasakiSchwa",
+  "ontologySha256": "92c09842b28a992cbe0a7371fd1936c29cb067a7a96a25ac264a6e5202cb7285",
+  "ontologyMetadataSha256": "7c55ee2061630f07b1d1c68547d021b84bc6a56d2581202dd15e193a6d3d50df",
+  "sdkTreeSha256": "e9e8d4d4e16a9fd2effc8c118752ea6a85bfb623290090d5243f27a59b93fff6",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "691cb143106a599b4a693f7e9050a020a393b2c16bac983ef33764318b60b0af"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "25e70402b0712a479fce46618d04153c09fdfdbc9bb892fbcde29a7efd0d14d8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5b94d7f55c8af58315b75b751ff142f1769fef02f63450b437c89d5cdf069f85"
+    },
+    {
+      "path": "sdk/ontology/actions/catalogLoanwordAdaptation.ts",
+      "sha256": "526ca7973eb1493a86d91ee6c32a38f456e56c62d8bd0b396d7de0864fd5864b"
+    },
+    {
+      "path": "sdk/ontology/actions/classifyPhonemeVariant.ts",
+      "sha256": "0ca8724cb574c85a1319030bdc5208c71d3fb20009b6c9a8a472290327a45175"
+    },
+    {
+      "path": "sdk/ontology/actions/documentPhonologicalRule.ts",
+      "sha256": "03173bf4b586376475947cec409606c2fd8e2bc157e6e5d9837d35a232e150aa"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestCorpusSample.ts",
+      "sha256": "c8b9c28711170d0e3bf356de0c16d23bc1fd506b1ac96dc499c0915c40aeca82"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNewPhoneme.ts",
+      "sha256": "8213aaf26a35d3a06b705cf9810d9f04dd1eeb34ccd64e4b07ddf3f96154fd10"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7265e4a35fc638f43f0c05f591da2384a47c00052b4b7297ef2129ade0369f03"
+    },
+    {
+      "path": "sdk/ontology/objects/CorpusSample.ts",
+      "sha256": "88fb0b925b684c2f4078f10a05221a4b9e0fa124cf6f57b26644cbc03ff82507"
+    },
+    {
+      "path": "sdk/ontology/objects/LoanwordEntry.ts",
+      "sha256": "0482c5be5346bd00fd19e5d093bea87dc3c2b626322729542e69e6b7a2b67d60"
+    },
+    {
+      "path": "sdk/ontology/objects/PhonemeRecord.ts",
+      "sha256": "8fd6ad9a138bdc60e3438d129ce6494d25887fe8950d10eec09627e4d27b7d72"
+    },
+    {
+      "path": "sdk/ontology/objects/PhonemeVariant.ts",
+      "sha256": "8b90f94ea12057119ccd485ddede662fd009931053947f66fb78ed3a77cd4011"
+    },
+    {
+      "path": "sdk/ontology/objects/PhonologicalRule.ts",
+      "sha256": "32a2aa67c74026a655b548a5a2be71fd358aedb904edda5d0f7d26b1b5307379"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "47e3903197c3ee646c090311f1798a0b2a28f70788f714f5942b38bd5098a532"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "bced2bd9b1fcd681f07c6526c53bb3845ac45869b4384bd7e4a22efea5586fca"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

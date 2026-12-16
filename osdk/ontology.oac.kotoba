@@ -1,0 +1,127 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/schwa
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.schwaphonemeregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/schwa")
+  (:iri-base "https://itonami.cloud/ns/schwa-phoneme-registry#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :schwa-phoneme-registry/PhonemeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :schwa-phoneme-registry/entityId)
+    (:required [:schwa-phoneme-registry/entityId :schwa-phoneme-registry/ipaSymbol :schwa-phoneme-registry/phonemeName :schwa-phoneme-registry/reductionDegree :schwa-phoneme-registry/isStressed :schwa-phoneme-registry/lastReviewedAt])
+    (:invariant "No two PhonemeRecord instances may share the same ipaSymbol and phonemeName combination.")
+    (:meaning "Establishes that each phoneme record has a unique IPA symbol and phoneme name, preventing duplicate registrations."))
+
+  (class :schwa-phoneme-registry/LoanwordEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :schwa-phoneme-registry/entityId)
+    (:required [:schwa-phoneme-registry/entityId :schwa-phoneme-registry/sourceLanguage :schwa-phoneme-registry/targetLanguage :schwa-phoneme-registry/originalForm :schwa-phoneme-registry/adaptedForm :schwa-phoneme-registry/syllableCount :schwa-phoneme-registry/hasSchwaSubstitution])
+    (:invariant "reductionDegree must always be between 0.0 and 1.0 inclusive.")
+    (:meaning "Ensures that the reduction degree of any phoneme remains within a valid linguistic range."))
+
+  (class :schwa-phoneme-registry/PhonologicalRule
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :schwa-phoneme-registry/entityId)
+    (:required [:schwa-phoneme-registry/entityId :schwa-phoneme-registry/ruleName :schwa-phoneme-registry/environmentDescription :schwa-phoneme-registry/appliesToPhoneme :schwa-phoneme-registry/ruleType :schwa-phoneme-registry/confidenceScore :schwa-phoneme-registry/documentedAt])
+    (:invariant "sourceLanguage must not equal targetLanguage for any LoanwordEntry.")
+    (:meaning "Guarantees that a loanword entry always has distinct source and target languages."))
+
+  (class :schwa-phoneme-registry/CorpusSample
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :schwa-phoneme-registry/entityId)
+    (:required [:schwa-phoneme-registry/entityId :schwa-phoneme-registry/sourceText :schwa-phoneme-registry/sourceDocument :schwa-phoneme-registry/wordCount :schwa-phoneme-registry/schwaOccurrenceCount :schwa-phoneme-registry/collectedAt])
+    (:invariant "environmentDescription and appliesToPhoneme must both be non-empty for any PhonologicalRule.")
+    (:meaning "Requires that every phonological rule specifies both its environment and the phoneme it applies to."))
+
+  (class :schwa-phoneme-registry/PhonemeVariant
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :schwa-phoneme-registry/entityId)
+    (:required [:schwa-phoneme-registry/entityId :schwa-phoneme-registry/variantSymbol :schwa-phoneme-registry/triggerEnvironment :schwa-phoneme-registry/frequencyOfOccurrence :schwa-phoneme-registry/isDefaultVariant])
+    (:invariant "For any given parentPhoneme, no more than one PhonemeVariant may have isDefaultVariant set to true.")
+    (:meaning "Ensures that at most one variant per parent phoneme is marked as the default realization."))
+
+  (relation :schwa-phoneme-registry/phonemeHasVariant
+    (:from :schwa-phoneme-registry/PhonemeRecord)
+    (:to :schwa-phoneme-registry/PhonemeVariant)
+    (:foreign-key :schwa-phoneme-registry/entityId))
+
+  (relation :schwa-phoneme-registry/phonemeGovernedByRule
+    (:from :schwa-phoneme-registry/PhonemeRecord)
+    (:to :schwa-phoneme-registry/PhonologicalRule)
+    (:foreign-key :schwa-phoneme-registry/entityId))
+
+  (relation :schwa-phoneme-registry/loanwordContainsPhoneme
+    (:from :schwa-phoneme-registry/LoanwordEntry)
+    (:to :schwa-phoneme-registry/PhonemeRecord)
+    (:foreign-key :schwa-phoneme-registry/entityId))
+
+  (relation :schwa-phoneme-registry/corpusSampleEvidencesRule
+    (:from :schwa-phoneme-registry/CorpusSample)
+    (:to :schwa-phoneme-registry/PhonologicalRule)
+    (:foreign-key :schwa-phoneme-registry/entityId))
+
+  (relation :schwa-phoneme-registry/phonemeVariantObservedIn
+    (:from :schwa-phoneme-registry/PhonemeVariant)
+    (:to :schwa-phoneme-registry/CorpusSample)
+    (:foreign-key :schwa-phoneme-registry/entityId))
+
+  (cross-relation :schwa-phoneme-registry/schwaPhonemeRegistryToRepositoryAnchor
+    (:from :schwa-phoneme-registry/PhonemeRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :schwa-phoneme-registry/repositoryAnchorId))
+
+  (cross-relation :schwa-phoneme-registry/schwaPhonemeRegistryToCanonicalParent
+    (:from :schwa-phoneme-registry/PhonemeRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :schwa-phoneme-registry/canonicalTargetId))
+
+  (action :schwa-phoneme-registry/register-new-phoneme
+    (:target :schwa-phoneme-registry/PhonemeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new phoneme record in the schwa registry with IPA symbol, reduction degree, and stress classification."))
+
+  (action :schwa-phoneme-registry/catalog-loanword-adaptation
+    (:target :schwa-phoneme-registry/LoanwordEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new loanword entry documenting source-to-target language adaptation and schwa substitution behavior."))
+
+  (action :schwa-phoneme-registry/document-phonological-rule
+    (:target :schwa-phoneme-registry/PhonologicalRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new phonological rule describing how a phoneme is realized, reduced, or deleted in a specific environment."))
+
+  (action :schwa-phoneme-registry/ingest-corpus-sample
+    (:target :schwa-phoneme-registry/CorpusSample)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Imports a text sample from a corpus along with word count and schwa occurrence metadata."))
+
+  (action :schwa-phoneme-registry/classify-phoneme-variant
+    (:target :schwa-phoneme-registry/PhonemeVariant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers an allophonic variant of a phoneme with its trigger environment and default status."))
+
+)
